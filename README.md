@@ -36,3 +36,14 @@ This allows LLMs to use domain-specific and/or updated information that is not a
 Jikan (時間) is an unofficial & open-source API for the “most active online anime + manga community and database” — MyAnimeList.
 
 [https://jikan.moe/](https://jikan.moe/)
+
+
+## Usage
+
+### Formatting
+
+To maintain consistent formatting.
+
+```sh
+uv run bash ./scripts/format.sh
+```

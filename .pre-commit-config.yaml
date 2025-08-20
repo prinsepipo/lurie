@@ -1,0 +1,14 @@
+repos:
+  # Black repository
+  - repo: https://github.com/psf/black
+    rev: 25.1.0 # Use a specific version to ensure stability
+    hooks:
+      - id: black
+
+  # isort repository
+  - repo: https://github.com/PyCQA/isort
+    rev: 6.0.1 # Use a specific version
+    hooks:
+      - id: isort
+        name: isort (python)
+        args: ["--profile", "black"]
