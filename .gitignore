@@ -1,1 +1,8 @@
 .venv/
+venv/
+docs/superpowers/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+chroma_db/
+.env

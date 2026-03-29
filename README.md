@@ -2,30 +2,33 @@
 
 ## Overview
 
-An AI assistant that provides information about anime/manga. Lurie is the name of the AI.
+An AI assistant that provides information about anime. Lurie is the name of the AI agent.
 
 
 ## System Architecture
 
-We will be using RAG (Retrieval-Augmented Generation) technique to enable LLMs to retrieve and incorporate new information.
-This allows LLMs to use domain-specific and/or updated information that is not available in the training data
+Uses RAG (Retrieval-Augmented Generation) to ground LLM responses in an up-to-date anime database.
 
 * **Data Source**
-    * **Jikan API**: This will be our main data source for our anime/manga database. We will save the data from the api and convert it to embeddings.
-    * **Vector Database**: Database storage for the embeddings.
-* **LLM**: (TBD)
+    * **Jikan API**: Primary data source — fetches the top 1000 anime and supports live queries for current season and specific titles.
+    * **Vector Database**: ChromaDB with cosine similarity, persisted locally at `./chroma_db`.
+* **Embeddings**:
+    * **Ollama**: `nomic-embed-text` model running locally.
+* **LLM**:
+    * **Ollama** (default): `qwen2.5:7b` via PydanticAI with tool-calling support.
+    * **Anthropic** (optional): any Claude model (e.g. `claude-sonnet-4-6`) via `ANTHROPIC_API_KEY`.
 
 
 ## Requirements
 
-### REQ01. Anime/Manga Documents
-- [ ] Using Jikan API, we will request as much data as possible and save it into a text document (Markdown files or JSON).
+### REQ01. Anime Documents
+- [x] Using Jikan API, we will request as much data as possible and save it into a text document (Markdown files or JSON).
 
 ### REQ02. Embedding and Vector Database
-- [ ] Once we have the documents, we can then embed these and store it in a Vector database.
+- [x] Once we have the documents, we can then embed these and store it in a Vector database.
 
 ### REQ03. AI Assistant
-- [ ] With the use of LLMs, it will process and analyze queries and retrieve relevant data from the database and generate valuable responses.
+- [x] With the use of LLMs, it will process and analyze queries and retrieve relevant data from the database and generate valuable responses.
 
 ### REQ04. UI/UX
 - [ ] End users will be able to interact with the AI assistant in a simple and clean interface providing smooth experience.
@@ -40,9 +43,63 @@ Jikan (時間) is an unofficial & open-source API for the “most active online 
 
 ## Usage
 
+### Setup
+
+Pull the required Ollama models before running:
+
+```sh
+ollama pull nomic-embed-text
+ollama pull qwen2.5:7b
+```
+
+Install dependencies:
+
+```sh
+uv sync
+```
+
+### Ingestion
+
+Fetch the top 1000 anime from Jikan, embed them, and store in ChromaDB. Run once before starting the assistant (safe to re-run — documents are upserted):
+
+```sh
+uv run python -m lurie.ingestion.run
+```
+
+### Running the Assistant
+
+```sh
+uv run python main.py
+```
+
+Type `/quit` to exit.
+
+### Fixing a Corrupted Database
+
+If ChromaDB becomes corrupted or you want to start fresh, delete the persisted database and re-run ingestion:
+
+```sh
+rm -rf ./chroma_db
+uv run python -m lurie.ingestion.run
+```
+
+### Testing
+
+Run all tests:
+
+```sh
+uv run pytest
+```
+
+Run a single test file:
+
+```sh
+uv run pytest tests/ingestion/test_jikan_client.py
+```
+
 ### Formatting
 
-To maintain consistent formatting.
+To maintain consistent formatting:
 
 ```sh
 uv run bash ./scripts/format.sh
