@@ -11,6 +11,7 @@ def main() -> None:
 
         run_cli()
     else:
+        import os
         import threading
         import webbrowser
 
@@ -19,6 +20,11 @@ def main() -> None:
         from lurie.web.app import init_deps
 
         init_deps()
+
+        if os.getenv("LURIE_DEBUG"):
+            from lurie.observability import setup_tracing
+
+            setup_tracing()
 
         threading.Timer(1.0, lambda: webbrowser.open("http://localhost:8000")).start()
         uvicorn.run("lurie.web.app:app", host="localhost", port=8000)
