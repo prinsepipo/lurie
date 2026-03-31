@@ -1,1 +1,30 @@
-<!DOCTYPE html><html><head><title>Lurie</title></head><body></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lurie — Anime AI</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <header class="header">
+      <span class="logo">Lurie</span>
+      <button id="new-chat" class="btn-new-chat">New chat</button>
+    </header>
+    <main class="chat-window" id="chat-window">
+      <div class="messages" id="messages"></div>
+    </main>
+    <footer class="input-bar">
+      <input
+        type="text"
+        id="message-input"
+        placeholder="Ask about anime..."
+        autocomplete="off"
+      />
+      <button id="send-btn" class="btn-send">Send</button>
+    </footer>
+  </div>
+  <script src="/static/main.js"></script>
+</body>
+</html>
