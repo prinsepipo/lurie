@@ -1,15 +1,20 @@
 import asyncio
+import os
 
 from lurie.agent.agent import agent
 from lurie.agent.tools import AgentDeps
 from lurie.embeddings.chroma import ChromaVectorStore
 from lurie.embeddings.ollama_embedder import OllamaEmbedder
 from lurie.ingestion.jikan_client import JikanClient
+from lurie.observability import setup_tracing
 from lurie.retrieval.retriever import Retriever
 
 
 def run_cli() -> None:
     """Start the Lurie anime assistant REPL. Type /quit to exit."""
+    if os.getenv("LURIE_DEBUG"):
+        setup_tracing()
+
     store = ChromaVectorStore()
     embedder = OllamaEmbedder()
     retriever = Retriever(store=store, embedder=embedder)

@@ -66,3 +66,35 @@ def test_agent_response_is_printed():
 
     printed = " ".join(str(c) for c in mock_print.call_args_list)
     assert "Naruto is a ninja anime." in printed
+
+
+def test_debug_mode_calls_setup_tracing(monkeypatch):
+    monkeypatch.setenv("LURIE_DEBUG", "1")
+    with (
+        patch("builtins.input", side_effect=KeyboardInterrupt),
+        patch("builtins.print"),
+        patch("lurie.cli.interface.ChromaVectorStore"),
+        patch("lurie.cli.interface.OllamaEmbedder"),
+        patch("lurie.cli.interface.Retriever"),
+        patch("lurie.cli.interface.JikanClient"),
+        patch("lurie.cli.interface.setup_tracing") as mock_setup,
+    ):
+        run_cli()
+
+    mock_setup.assert_called_once()
+
+
+def test_debug_mode_off_by_default(monkeypatch):
+    monkeypatch.delenv("LURIE_DEBUG", raising=False)
+    with (
+        patch("builtins.input", side_effect=KeyboardInterrupt),
+        patch("builtins.print"),
+        patch("lurie.cli.interface.ChromaVectorStore"),
+        patch("lurie.cli.interface.OllamaEmbedder"),
+        patch("lurie.cli.interface.Retriever"),
+        patch("lurie.cli.interface.JikanClient"),
+        patch("lurie.cli.interface.setup_tracing") as mock_setup,
+    ):
+        run_cli()
+
+    mock_setup.assert_not_called()

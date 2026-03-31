@@ -83,6 +83,49 @@ rm -rf ./chroma_db
 uv run python -m lurie.ingestion.run
 ```
 
+### Observability (Phoenix UI)
+
+Lurie has opt-in tracing via [Arize Phoenix](https://phoenix.arize.com/). When enabled, Phoenix starts a local UI that shows every agent run, tool call, and LLM request as a trace.
+
+Enable it by setting `LURIE_DEBUG=1`:
+
+```sh
+LURIE_DEBUG=1 uv run python main.py
+```
+
+On startup you'll see:
+
+```
+[lurie] Phoenix UI: http://localhost:6006
+```
+
+> **Note:** If port 6006 is already in use, Phoenix picks another port automatically — check the printed URL.
+
+#### Finding your traces
+
+1. Open the URL printed at startup in a browser.
+2. In the left sidebar, click **Projects**.
+3. Click the **lurie** project — this is created automatically on first run.
+4. Click **Traces** in the left sidebar. The list is empty until you send a message.
+5. Go back to the CLI, type a question, and press Enter.
+6. Return to the browser — a new row appears in the Traces list. Click it.
+
+#### What you'll see in a trace
+
+Each trace represents one message sent to the assistant. It contains a tree of spans:
+
+```
+agent (root span — full agent.run() duration)
+├── tool: search_anime_db    ← inputs: query string; output: retrieved docs or "No relevant..."
+├── tool: get_current_season ← output: list of airing titles
+├── tool: get_anime_details  ← inputs: title; output: formatted details
+└── LLM request              ← the prompt sent and raw response from the model
+```
+
+Not every span appears in every trace — only the tools the agent chose to call are shown. Click any span row to expand its attributes panel on the right, which shows the exact inputs and outputs.
+
+Phoenix runs in-process for the duration of the session and stops when you exit the CLI.
+
 ### Testing
 
 Run all tests:

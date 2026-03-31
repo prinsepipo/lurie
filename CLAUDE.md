@@ -59,3 +59,9 @@ The LLM provider can be switched via environment variables:
 - `ANTHROPIC_API_KEY` — required when using the `anthropic` provider
 
 Ingestion must be run at least once before the assistant can answer database queries.
+
+## Version Control
+
+**IMPORTANT**
+
+Do not run `git add`, `git rm`, `git reset`, `git revert`, `git commit`, `git push` commands.
