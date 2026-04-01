@@ -9,15 +9,22 @@ body {
   color: #e2e2e2;
   font-family: 'Segoe UI', system-ui, sans-serif;
   height: 100dvh;
+  overflow: hidden;
 }
 
 .layout {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   height: 100dvh;
-  max-width: 800px;
-  margin: 0 auto;
   width: 100%;
+}
+
+.chat-area {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .header {
@@ -36,6 +43,12 @@ body {
   letter-spacing: 0.05em;
 }
 
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
 .btn-new-chat {
   background: #2a2a2a;
   color: #e2e2e2;
@@ -48,6 +61,23 @@ body {
 }
 
 .btn-new-chat:hover {
+  background: #3a3a3a;
+}
+
+.btn-toggle-sidebar {
+  display: none;
+  background: #2a2a2a;
+  color: #e2e2e2;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  transition: background 0.15s;
+}
+
+.btn-toggle-sidebar:hover {
   background: #3a3a3a;
 }
 
@@ -169,4 +199,128 @@ body {
 .btn-send:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* Sidebar */
+
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: #111;
+  border-left: 1px solid #2a2a2a;
+  overflow: hidden;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #2a2a2a;
+  flex-shrink: 0;
+}
+
+.sidebar-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.btn-close-sidebar {
+  display: none;
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0.1rem 0.3rem;
+  line-height: 1;
+}
+
+.btn-close-sidebar:hover {
+  color: #e2e2e2;
+}
+
+.session-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem 0;
+}
+
+.session-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-left: 3px solid transparent;
+  padding: 0.65rem 1.25rem;
+  cursor: pointer;
+  color: #e2e2e2;
+  transition: background 0.12s;
+}
+
+.session-item:hover {
+  background: #1a1a1a;
+}
+
+.session-item.active {
+  border-left-color: #7c3aed;
+  background: #1a1a1a;
+}
+
+.session-time {
+  font-size: 0.72rem;
+  color: #888;
+  margin-bottom: 0.2rem;
+}
+
+.session-preview {
+  font-size: 0.85rem;
+  color: #ccc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 199;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .btn-toggle-sidebar {
+    display: block;
+  }
+
+  .btn-close-sidebar {
+    display: block;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100dvh;
+    z-index: 200;
+    transform: translateX(100%);
+    transition: transform 0.2s ease;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop.open {
+    display: block;
+  }
 }

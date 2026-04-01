@@ -8,22 +8,35 @@
 </head>
 <body>
   <div class="layout">
-    <header class="header">
-      <span class="logo">Lurie</span>
-      <button id="new-chat" class="btn-new-chat">New chat</button>
-    </header>
-    <main class="chat-window" id="chat-window">
-      <div class="messages" id="messages"></div>
-    </main>
-    <footer class="input-bar">
-      <input
-        type="text"
-        id="message-input"
-        placeholder="Ask about anime..."
-        autocomplete="off"
-      />
-      <button id="send-btn" class="btn-send">Send</button>
-    </footer>
+    <div class="chat-area">
+      <header class="header">
+        <span class="logo">Lurie</span>
+        <div class="header-actions">
+          <button id="new-chat" class="btn-new-chat">New chat</button>
+          <button id="toggle-sidebar" class="btn-toggle-sidebar" aria-label="History">&#9776;</button>
+        </div>
+      </header>
+      <main class="chat-window" id="chat-window">
+        <div class="messages" id="messages"></div>
+      </main>
+      <footer class="input-bar">
+        <input
+          type="text"
+          id="message-input"
+          placeholder="Ask about anime..."
+          autocomplete="off"
+        />
+        <button id="send-btn" class="btn-send">Send</button>
+      </footer>
+    </div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-title">History</span>
+        <button id="close-sidebar" class="btn-close-sidebar" aria-label="Close">&#x2715;</button>
+      </div>
+      <div class="session-list" id="session-list"></div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
   </div>
   <script src="/static/main.js"></script>
 </body>
